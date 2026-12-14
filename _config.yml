@@ -1,133 +1,17 @@
-# Site settings
-title: Tarek Sheikh AL-Shbab
-SEOTitle: Tarek Sheikh AL-Shbab 
-header-img: img/about-bg.jpg
-email: tarepsh@gmail.com
-description: "Tarek, Bachelor’s degree in Management information systems, Passionate about Business, Data and Entrepreneurship. A Web Science master’s degree student."
-keyword: "data, Management information systems, Entrepreneurship, Web Science, Robotics"
-url: ""              # your host, for absolute URL
-baseurl: ""                             # for example, '/blog' if your blog hosted on 'host/blog'
+# One-page site: tarepsh.github.io
+# All page content lives in _data/career.yml. Edit that file, push to master,
+# and the GitHub Action rebuilds the site.
 
-# Publish posts or collection documents with a future date.
-future: true
+title: "Tarek Sheikh AL-Shbab"
+role: "Senior data engineer"
+description: "Senior data engineer building the data systems humanitarian organisations run on: NRC, Mercy Corps, Oxfam, IFRC and the Syrian Arab Red Crescent. Before that, founder and organiser in Damascus's tech scene."
+url: "https://tarepsh.github.io"
+baseurl: ""
+image: "https://github.com/TarepSH.png"
+lang: en
 
-# SNS settings
-RSS: false
-#weibo_username:     huxpro
-#zhihu_username:     huxpro
-github_username:    tarepsh
-twitter_username:   tarepsh
-#facebook_username:  huxpro
-linkedin_username:  tchikhalshabab
+github_username: TarepSH
+linkedin_username: tchikhalshabab
 
-
-
-# Build settings
-# from 2016, 'pygments' is unsupported on GitHub Pages. Use 'rouge' for highlighting instead.
-highlighter: rouge
-permalink: pretty
-paginate: 15
-exclude: ["less","node_modules","Gruntfile.js","package.json","README.md","README.zh.md"]
-anchorjs: true                          # if you want to customize anchor. check out line:181 of `post.html`
-# If you have timezone issue (e.g. #68) in China, uncomment to use this:
-#timezone: CN  
-
-
-
-# Gems
-# from PR#40, to support local preview for Jekyll 3.0
-# make sure you have this gem installed
-# `$ gem install jekyll-paginate`
-plugins: [jekyll-paginate]
-
-
-
-# Markdown settings
-# replace redcarpet to kramdown,
-# although redcarpet can auto highlight code, the lack of header-id make the catalog impossible, so I switch to kramdown
-# document: http://jekyllrb.com/docs/configuration/#kramdown
 markdown: kramdown
-kramdown:
-  input: GFM                            # use Github Flavored Markdown !important
-  syntax_highlighter_opts:
-    span:
-      line_numbers: false
-    block:
-      line_numbers: true
-      start_line: 1
-
-
-
-# Disqus settings
-#disqus_username: hux
-
-# Netease settings
-netease_comment: false
-
-
-
-# Analytics settings
-# Baidu Analytics 
-# ba_track_id: [your track id]
-
-# Google Analytics
-ga_track_id: 'UA-213635153-1'            # Format: UA-xxxxxx-xx
-ga_domain: tarepsh.github.com
-
-
-
-# Sidebar settings
-sidebar: false                           # whether or not using Sidebar.
-sidebar-about-description: "Tarek, Bachelor’s degree in Management information systems, Passionate about Business, Data and Entrepreneurship. A Web Science master’s degree student."
-sidebar-avatar: https://github.com/TarepSH.png # use absolute URL, seeing it's used in both `/` and `/about/`
-
-
-
-# Featured Tags
-featured-tags: true                     # whether or not using Feature-Tags
-featured-condition-size: 1              # A tag will be featured if the size of it is more than this condition value
-
-
-
-# Progressive Web Apps
-chrome-tab-theme-color: "#000000"
-service-worker: true
-
-
-
-# MathJax rendering for layout:page (e.g. post preview)
-page-mathjax: false
-
-
-
-# Friends
-#friends: [
-#    {
-    #     title: "Su",
-    #     href: "http://su.gallery/"
-    # },{
-#        title: "乱序（Midare）",
-#        href: "http://mida.re/"
-#    },{
-#        title: "Sherry Woo",
-#        href: "https://sherrywoo.me/"
-#    },{
-#        title: "Kun Qian",
-#        href: "http://kunq.me"
-#    },{
-#        title: "Ebn Zhang",
-#        href: "http://ebnbin.com/"
-#    },{
-#        title: "SmdCn",
-#        href: "http://blog.smdcn.net"
-#    },{
-#        title: "JiyinYiyong",
-#        href: "http://tiye.me/"
-#    },{
-#        title: "DHong Say",
-#        href: "http://dhong.co"
-#    },{
-#        title: "尹峰以为",
-#        href: "http://ingf.github.io/"
-#    }
-#]
+exclude: ["README.md", "LICENSE", "Gemfile", "Gemfile.lock", "vendor", ".github"]

@@ -1,57 +1,116 @@
 ---
-layout: page
-description: "In God we trust; all others must bring data"
+layout: default
 ---
-<div class="row">
-{% for post in paginator.posts %}
-<div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
-    <div class="card h-100">
-        <div class="post-preview">
-            <a href="{{ post.url | prepend: site.baseurl }}">
-                <img src={{post.header-img}} alt="" class="cust-img-thumbnail rounded bd-placeholder-img card-img-top">
-                <div class="card-body">
-                    <h5 class="post-title card-title">
-                        {{ post.title }}
-                    </h5>
-                    {% if post.subtitle %}
-                    <h6 class="post-subtitle">
-                        {{ post.subtitle }}
-                    </h6>
-                    {% endif %}
-                    <div class="post-content-preview card-text">
-                        {% if post.lang == 'en' %}
-                            {{ post.content | strip_html | truncate:300 }}
-                        {% else %}
-                            {{ post.content | strip_html | truncate:200 }}
-                        {% endif %}
-                    </div>
-                </div>
-            </a>
-            {% comment %}
-            <p class="post-meta">
-                Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %}
-            </p>
-            {% endcomment %}
-    
+{%- assign cv = site.data.career -%}
+{%- assign now = cv.route | where_exp: "r", "r.current" | first -%}
+
+<header class="wrap top">
+  <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <nav aria-label="Sections">
+    <a href="#impact">Impact</a>
+    <a href="#organisations">Organisations</a>
+    <a href="#founded">Founded</a>
+    <a href="#route">Route</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <p class="eyebrow">{{ site.role }}{% if now %} · now in {{ now.city }}, {{ now.who }}{% endif %}</p>
+    <h1>I build the systems humanitarian organisations <em>run on</em>.</h1>
+    <p class="lede">The pipelines that carry registration data, the warehouses behind distribution reporting, and the dashboards people actually make decisions from. Seven years of it, mostly in Python, on Azure, PostgreSQL and MongoDB.</p>
+    <p class="lede">Before that I built robots, ran competitions and started companies in Damascus.</p>
+    <p class="links">
+      <a class="btn" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
+      <a class="btn btn--ghost" href="https://github.com/{{ site.github_username }}">GitHub</a>
+    </p>
+  </section>
+
+  <section class="wrap" id="impact" aria-labelledby="impact-h">
+    <h2 class="label" id="impact-h">What it added up to</h2>
+    <ul class="stats">
+      {%- for s in cv.impact %}
+      <li class="stat">
+        <div class="stat-top">
+          <p class="figure">{{ s.figure }}</p>
+          {% include logo.html item=s size="sm" alt="" %}
         </div>
+        <p class="stat-label">{{ s.label }}</p>
+        <p class="note">{{ s.note }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="wrap" id="organisations" aria-labelledby="orgs-h">
+    <h2 class="label" id="orgs-h">Organisations I've worked with</h2>
+    <ul class="wall">
+      {%- for o in cv.orgs %}
+      <li>
+        {% include logo.html item=o alt="" %}
+        <span>{{ o.name }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="wrap" id="founded" aria-labelledby="founded-h">
+    <h2 class="label" id="founded-h">Founded &amp; organised</h2>
+    <ol class="ventures">
+      {%- for v in cv.ventures %}
+      <li class="venture">
+        <span class="years">{{ v.years }}</span>
+        {% include logo.html item=v size="sm" alt="" %}
+        <div class="venture-body">
+          <h3>{{ v.name }}</h3>
+          <p class="note">{{ v.note }}</p>
+        </div>
+        {%- if v.doc %}
+        <a class="doc" href="{{ '/assets/pdf/' | append: v.doc | relative_url }}">{{ v.doc_label | default: "Document" }} <span aria-hidden="true">↗</span><span class="sr"> (PDF)</span></a>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section class="wrap" id="route" aria-labelledby="route-h">
+    <h2 class="label" id="route-h">The route</h2>
+    <ol class="route">
+      {%- for r in cv.route %}
+      <li class="stop{% if r.current %} stop--now{% endif %}">
+        <span class="dot" aria-hidden="true"></span>
+        <p class="city">{{ r.city }}{% if r.current %} <span class="now">now</span>{% endif %}</p>
+        <p class="years">{{ r.years }}</p>
+        <p class="note">{{ r.who }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section class="wrap cols">
+    <div>
+      <h2 class="label">Studied</h2>
+      <ul class="mini">
+        {%- for e in cv.education %}
+        <li>{% include logo.html item=e size="xs" alt="" %}<span><b>{{ e.degree }}</b><br>{{ e.school }} · {{ e.date }}</span></li>
+        {%- endfor %}
+      </ul>
     </div>
-</div>    
-    {% endfor %}
-</div>
+    <div>
+      <h2 class="label">Programmes</h2>
+      <ul class="mini">
+        {%- for p in cv.programmes %}
+        <li>{% include logo.html item=p size="xs" alt="" %}<span><b>{{ p.title }}</b><br>{{ p.org }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+</main>
 
-
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
-<ul class="pager">
-    {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
-    {% endif %}
-    {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
-    {% endif %}
-</ul>
-{% endif %}
+<footer class="wrap foot">
+  <span>© {{ site.time | date: "%Y" }} {{ site.title }}</span>
+  <span>
+    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a> ·
+    <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+  </span>
+</footer>
