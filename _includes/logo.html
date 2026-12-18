@@ -1,0 +1,8 @@
+{%- comment -%} Square logo tile. Falls back to the letters in `mono`. {%- endcomment -%}
+<span class="logo{% if include.size %} logo--{{ include.size }}{% endif %}">
+  {%- if include.item.logo -%}
+  <img src="{{ '/img/logos/' | append: include.item.logo | relative_url }}" alt="{{ include.alt }}" loading="lazy" width="200" height="200">
+  {%- else -%}
+  <span class="mono" aria-hidden="true">{{ include.item.mono }}</span>
+  {%- endif -%}
+</span>
