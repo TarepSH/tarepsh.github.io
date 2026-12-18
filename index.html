@@ -2,24 +2,22 @@
 layout: default
 ---
 {%- assign cv = site.data.career -%}
-{%- assign now = cv.route | where_exp: "r", "r.current" | first -%}
 
 <header class="wrap top">
   <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
   <nav aria-label="Sections">
-    <a href="#impact">Impact</a>
-    <a href="#organisations">Organisations</a>
-    <a href="#founded">Founded</a>
+    <a href="#impact">Work</a>
     <a href="#route">Route</a>
+    <a href="#organisations">Organisations</a>
+    <a href="#founded">Ventures</a>
   </nav>
 </header>
 
 <main>
   <section class="wrap hero">
-    <p class="eyebrow">{{ site.role }}{% if now %} · now in {{ now.city }}, {{ now.who }}{% endif %}</p>
+    <p class="eyebrow">{{ site.role }} · NRC Myanmar · Remote</p>
     <h1>I build the systems humanitarian organisations <em>run on</em>.</h1>
-    <p class="lede">The pipelines that carry registration data, the warehouses behind distribution reporting, and the dashboards people actually make decisions from. Seven years of it, mostly in Python, on Azure, PostgreSQL and MongoDB.</p>
-    <p class="lede">Before that I built robots, ran competitions and started companies in Damascus.</p>
+    <p class="lede">I started out building robots and organising competitions in Damascus. Today I connect the systems that register families, track payments and help teams decide where assistance is needed.</p>
     <p class="links">
       <a class="btn" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
       <a class="btn btn--ghost" href="https://github.com/{{ site.github_username }}">GitHub</a>
@@ -27,7 +25,7 @@ layout: default
   </section>
 
   <section class="wrap" id="impact" aria-labelledby="impact-h">
-    <h2 class="label" id="impact-h">What it added up to</h2>
+    <h2 class="label" id="impact-h">Behind the numbers</h2>
     <ul class="stats">
       {%- for s in cv.impact %}
       <li class="stat">
@@ -36,7 +34,47 @@ layout: default
           {% include logo.html item=s size="sm" alt="" %}
         </div>
         <p class="stat-label">{{ s.label }}</p>
-        <p class="note">{{ s.note }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="stories">
+      {%- for s in cv.impact %}
+      <article>
+        <small>{{ s.context }}</small>
+        <h3>{{ s.title }}</h3>
+        <p class="note">{{ s.story }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="wrap" id="route" aria-labelledby="route-h">
+    <h2 class="label" id="route-h">The route · offices &amp; remote assignments</h2>
+    <div class="atlas">
+      <img src="{{ '/img/route.svg' | relative_url }}" alt="" width="570" height="318">
+    </div>
+    <ol class="cities">
+      {%- for r in cv.route %}
+      <li>
+        <div><h3>{{ r.city }}</h3><small>{{ r.years }}</small></div>
+        <p class="note">{{ r.story }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section class="wrap" id="projects" aria-labelledby="projects-h">
+    <h2 class="label" id="projects-h">Selected projects</h2>
+    <ul class="projects">
+      {%- for p in cv.projects %}
+      <li class="project">
+        <div class="project-top">
+          {% include logo.html item=p size="sm" alt="" %}
+          <p class="meta">{{ p.org }} · {{ p.year }}</p>
+        </div>
+        <h3>{{ p.name }}</h3>
+        <p class="note">{{ p.note }}</p>
+        <p class="stack">{{ p.stack }}</p>
       </li>
       {%- endfor %}
     </ul>
@@ -73,18 +111,16 @@ layout: default
     </ol>
   </section>
 
-  <section class="wrap" id="route" aria-labelledby="route-h">
-    <h2 class="label" id="route-h">The route</h2>
-    <ol class="route">
-      {%- for r in cv.route %}
-      <li class="stop{% if r.current %} stop--now{% endif %}">
-        <span class="dot" aria-hidden="true"></span>
-        <p class="city">{{ r.city }}{% if r.current %} <span class="now">now</span>{% endif %}</p>
-        <p class="years">{{ r.years }}</p>
-        <p class="note">{{ r.who }}</p>
+  <section class="wrap" id="awards" aria-labelledby="awards-h">
+    <h2 class="label" id="awards-h">Awards</h2>
+    <ul class="awards">
+      {%- for a in cv.awards %}
+      <li>
+        <span class="years">{{ a.year }}</span>
+        <span><b>{{ a.title }}</b>{% if a.note %}<span class="note"> · {{ a.note }}</span>{% endif %}</span>
       </li>
       {%- endfor %}
-    </ol>
+    </ul>
   </section>
 
   <section class="wrap cols">
