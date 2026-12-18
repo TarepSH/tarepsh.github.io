@@ -8,6 +8,7 @@ layout: default
   <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
   <nav aria-label="Sections">
     <a href="#impact">Impact</a>
+    <a href="#projects">Projects</a>
     <a href="#organisations">Organisations</a>
     <a href="#founded">Founded</a>
     <a href="#route">Route</a>
@@ -42,6 +43,23 @@ layout: default
     </ul>
   </section>
 
+  <section class="wrap" id="projects" aria-labelledby="projects-h">
+    <h2 class="label" id="projects-h">Selected projects</h2>
+    <ul class="projects">
+      {%- for p in cv.projects %}
+      <li class="project">
+        <div class="project-top">
+          {% include logo.html item=p size="sm" alt="" %}
+          <p class="meta">{{ p.org }} · {{ p.year }}</p>
+        </div>
+        <h3>{{ p.name }}</h3>
+        <p class="note">{{ p.note }}</p>
+        <p class="stack">{{ p.stack }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
   <section class="wrap" id="organisations" aria-labelledby="orgs-h">
     <h2 class="label" id="orgs-h">Organisations I've worked with</h2>
     <ul class="wall">
@@ -71,6 +89,18 @@ layout: default
       </li>
       {%- endfor %}
     </ol>
+  </section>
+
+  <section class="wrap" id="awards" aria-labelledby="awards-h">
+    <h2 class="label" id="awards-h">Awards</h2>
+    <ul class="awards">
+      {%- for a in cv.awards %}
+      <li>
+        <span class="years">{{ a.year }}</span>
+        <span><b>{{ a.title }}</b>{% if a.note %}<span class="note"> · {{ a.note }}</span>{% endif %}</span>
+      </li>
+      {%- endfor %}
+    </ul>
   </section>
 
   <section class="wrap" id="route" aria-labelledby="route-h">
