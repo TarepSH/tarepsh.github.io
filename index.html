@@ -3,11 +3,12 @@ layout: default
 ---
 {%- assign cv = site.data.career -%}
 
-<header class="wrap top">
+<header class="wrap top" id="top">
   <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
   <nav aria-label="Sections">
-    <a href="#impact">Work</a>
+    <a href="#impact">Impact</a>
     <a href="#route">Route</a>
+    <a href="#projects">Projects</a>
     <a href="#organisations">Organisations</a>
     <a href="#founded">Ventures</a>
   </nav>
@@ -15,13 +16,19 @@ layout: default
 
 <main>
   <section class="wrap hero">
-    <p class="eyebrow">{{ site.role }} · NRC Myanmar · Remote</p>
-    <h1>I build the systems humanitarian organisations <em>run on</em>.</h1>
-    <p class="lede">I started out building robots and organising competitions in Damascus. Today I connect the systems that register families, track payments and help teams decide where assistance is needed.</p>
-    <p class="links">
-      <a class="btn" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
-      <a class="btn btn--ghost" href="https://github.com/{{ site.github_username }}">GitHub</a>
-    </p>
+    <div>
+      <p class="eyebrow"><strong>{{ site.role }}</strong> <span>NRC Myanmar · Remote</span></p>
+      <h1>I build the systems humanitarian organisations <em>run on.</em></h1>
+      <p class="lede">I started out building robots and organising competitions in Damascus. Today I connect the systems that register families, track payments and help teams decide where assistance is needed.</p>
+      <p class="links">
+        <a class="btn" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn <span aria-hidden="true">&nearr;</span></a>
+        <a class="btn btn--ghost" href="https://github.com/{{ site.github_username }}">GitHub <span aria-hidden="true">&nearr;</span></a>
+      </p>
+    </div>
+    <figure class="atlas">
+      <img src="{{ '/img/route.svg' | relative_url }}" alt="Programme locations from {{ cv.route.first.city }} to {{ cv.route.last.city }}" width="570" height="318">
+      <figcaption><span>Offices</span><span class="remote">Remote assignments</span></figcaption>
+    </figure>
   </section>
 
   <section class="wrap" id="impact" aria-labelledby="impact-h">
@@ -29,10 +36,7 @@ layout: default
     <ul class="stats">
       {%- for s in cv.impact %}
       <li class="stat">
-        <div class="stat-top">
-          <p class="figure">{{ s.figure }}</p>
-          {% include logo.html item=s size="sm" alt="" %}
-        </div>
+        <p class="figure">{{ s.figure }}</p>
         <p class="stat-label">{{ s.label }}</p>
       </li>
       {%- endfor %}
@@ -42,6 +46,7 @@ layout: default
       <article>
         <small>{{ s.context }}</small>
         <h3>{{ s.title }}</h3>
+        {% include logo.html item=s size="sm" alt="" %}
         <p class="note">{{ s.story }}</p>
       </article>
       {%- endfor %}
@@ -49,14 +54,11 @@ layout: default
   </section>
 
   <section class="wrap" id="route" aria-labelledby="route-h">
-    <h2 class="label" id="route-h">The route · offices &amp; remote assignments</h2>
-    <div class="atlas">
-      <img src="{{ '/img/route.svg' | relative_url }}" alt="" width="570" height="318">
-    </div>
+    <h2 class="label" id="route-h">The route</h2>
     <ol class="cities">
       {%- for r in cv.route %}
-      <li>
-        <div><h3>{{ r.city }}</h3><small>{{ r.years }}</small></div>
+      <li{% if r.remote %} class="remote"{% endif %}>
+        <div><h3>{{ r.city }}</h3><small>{{ r.years }}{% if r.remote %} · Remote{% endif %}</small></div>
         <p class="note">{{ r.story }}</p>
       </li>
       {%- endfor %}
@@ -70,7 +72,8 @@ layout: default
       <li class="project">
         <div class="project-top">
           {% include logo.html item=p size="sm" alt="" %}
-          <p class="meta">{{ p.org }} · {{ p.year }}</p>
+          <p>{{ p.org }}</p>
+          <time>{{ p.year }}</time>
         </div>
         <h3>{{ p.name }}</h3>
         <p class="note">{{ p.note }}</p>
@@ -113,8 +116,8 @@ layout: default
     <ul class="awards">
       {%- for a in cv.awards %}
       <li>
-        <span class="years">{{ a.year }}</span>
         <span><b>{{ a.title }}</b>{% if a.note %}<span class="note"> · {{ a.note }}</span>{% endif %}</span>
+        {% if a.year %}<span class="years">{{ a.year }}</span>{% endif %}
       </li>
       {%- endfor %}
     </ul>
@@ -122,7 +125,7 @@ layout: default
 
   <section class="wrap cols">
     <div>
-      <h2 class="label">Studied</h2>
+      <h2 class="label">Education</h2>
       <ul class="mini">
         {%- for e in cv.education %}
         <li>{% include logo.html item=e size="xs" alt="" %}<span><b>{{ e.degree }}</b><br>{{ e.school }} · {{ e.date }}</span></li>
@@ -143,7 +146,8 @@ layout: default
 <footer class="wrap foot">
   <span>© {{ site.time | date: "%Y" }} {{ site.title }}</span>
   <span>
-    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a> ·
+    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
     <a href="https://github.com/{{ site.github_username }}">GitHub</a>
   </span>
+  <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
 </footer>

@@ -76,10 +76,12 @@ route:
     years: "2023–2025"
     story: "I connected registration and payment systems for the Norwegian Refugee Council’s cash programme in Ukraine."
   - city: "Nairobi"
-    years: "2025–2026 · Remote"
+    years: "2025–2026"
+    remote: true
     story: "I worked remotely with Mercy Corps on a shared data platform for the Cash Consortium of Sudan."
   - city: "Yangon"
-    years: "2026–now · Remote"
+    years: "2026–now"
+    remote: true
     story: "I support the Norwegian Refugee Council’s Myanmar programme remotely, bringing data from more than 30 partner sources into shared reports."
 
 # 4. What it added up to — the numbers
