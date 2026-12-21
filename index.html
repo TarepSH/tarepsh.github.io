@@ -28,19 +28,18 @@
 <header class="wrap top">
   <a class="name" href="/">Tarek Sheikh AL-Shbab</a>
   <nav aria-label="Sections">
-    <a href="#impact">Impact</a>
-    <a href="#organisations">Organisations</a>
-    <a href="#founded">Founded</a>
+    <a href="#impact">Work</a>
     <a href="#route">Route</a>
+    <a href="#organisations">Organisations</a>
+    <a href="#founded">Ventures</a>
   </nav>
 </header>
 
 <main>
   <section class="wrap hero">
-    <p class="eyebrow">Senior data engineer · now in Yangon, Norwegian Refugee Council</p>
+    <p class="eyebrow">Senior data engineer · NRC Myanmar · Remote</p>
     <h1>I build the systems humanitarian organisations <em>run on</em>.</h1>
-    <p class="lede">The pipelines that carry registration data, the warehouses behind distribution reporting, and the dashboards people actually make decisions from. Seven years of it, mostly in Python, on Azure, PostgreSQL and MongoDB.</p>
-    <p class="lede">Before that I built robots, ran competitions and started companies in Damascus.</p>
+    <p class="lede">I started out building robots and organising competitions in Damascus. Today I connect the systems that register families, track payments and help teams decide where assistance is needed.</p>
     <p class="links">
       <a class="btn" href="https://www.linkedin.com/in/tchikhalshabab/">LinkedIn</a>
       <a class="btn btn--ghost" href="https://github.com/TarepSH">GitHub</a>
@@ -48,7 +47,7 @@
   </section>
 
   <section class="wrap" id="impact" aria-labelledby="impact-h">
-    <h2 class="label" id="impact-h">What it added up to</h2>
+    <h2 class="label" id="impact-h">Behind the numbers</h2>
     <ul class="stats">
       <li class="stat">
         <div class="stat-top">
@@ -57,7 +56,6 @@
 
         </div>
         <p class="stat-label">people registered in 72 hours</p>
-        <p class="note">The Syria-Türkiye earthquake, February 2023. One million households.</p>
       </li>
       <li class="stat">
         <div class="stat-top">
@@ -66,7 +64,6 @@
 
         </div>
         <p class="stat-label">in cash delivered</p>
-        <p class="note">Pipelines carrying 2M+ registration requests to 206,000 people in Ukraine.</p>
       </li>
       <li class="stat">
         <div class="stat-top">
@@ -75,7 +72,6 @@
 
         </div>
         <p class="stat-label">people reached in Sudan</p>
-        <p class="note">One Azure data platform joining 12+ NGO partners for cash assistance.</p>
       </li>
       <li class="stat">
         <div class="stat-top">
@@ -84,7 +80,93 @@
 
         </div>
         <p class="stat-label">national societies</p>
-        <p class="note">A federation-wide data model and forecasting framework, built in Geneva.</p>
+      </li>
+    </ul>
+    <div class="stories">
+      <article>
+        <small>Syria · February 2023</small>
+        <h3>When 72 hours matter</h3>
+        <p class="note">After the Syria–Türkiye earthquake, I built the Syrian Arab Red Crescent’s emergency registration system. In three days, teams registered a million households, representing three million people.</p>
+      </article>
+      <article>
+        <small>Ukraine · 2023–2025</small>
+        <h3>Connecting registration to payment</h3>
+        <p class="note">I designed a common structure for records from Kobo, espoCRM, RedRose and CORE. That removed manual reconciliation across systems handling more than two million registration requests. The programme delivered $56.6 million to 206,000 people.</p>
+      </article>
+      <article>
+        <small>Sudan · 2025–2026</small>
+        <h3>One platform for 12+ partners</h3>
+        <p class="note">Some partners used CommCare, others used Kobo, and some sent files by hand. I built Python and SQL pipelines to check and deduplicate those records in Azure for a programme reaching 1.5 million people.</p>
+      </article>
+      <article>
+        <small>IFRC · 2023</small>
+        <h3>What counts as the same metric?</h3>
+        <p class="note">I documented eight core metrics across more than ten sources and built a forecasting framework for the federation. A separate project using open-source language models cut manual validation time by 85%.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="route" aria-labelledby="route-h">
+    <h2 class="label" id="route-h">The route · offices &amp; remote assignments</h2>
+    <div class="atlas">
+      <img src="/img/route.svg" alt="" width="570" height="318">
+    </div>
+    <ol class="cities">
+      <li>
+        <div><h3>Damascus</h3><small>2013–2023</small></div>
+        <p class="note">I started companies and organised robotics competitions before building registration and reporting systems for the Syrian Arab Red Crescent.</p>
+      </li>
+      <li>
+        <div><h3>Geneva</h3><small>2023</small></div>
+        <p class="note">At IFRC, I designed a shared data model and forecasting framework for a network of 191 national societies.</p>
+      </li>
+      <li>
+        <div><h3>Kyiv</h3><small>2023–2025</small></div>
+        <p class="note">I connected registration and payment systems for the Norwegian Refugee Council’s cash programme in Ukraine.</p>
+      </li>
+      <li>
+        <div><h3>Nairobi</h3><small>2025–2026 · Remote</small></div>
+        <p class="note">I worked remotely with Mercy Corps on a shared data platform for the Cash Consortium of Sudan.</p>
+      </li>
+      <li>
+        <div><h3>Yangon</h3><small>2026–now · Remote</small></div>
+        <p class="note">I support the Norwegian Refugee Council’s Myanmar programme remotely, bringing data from more than 30 partner sources into shared reports.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="projects" aria-labelledby="projects-h">
+    <h2 class="label" id="projects-h">Selected projects</h2>
+    <ul class="projects">
+      <li class="project">
+        <div class="project-top">
+          <span class="logo logo--sm"><img src="/img/logos/ifrc.png" alt="" loading="lazy" width="200" height="200"></span>
+
+          <p class="meta">IFRC · 2023</p>
+        </div>
+        <h3>AI-powered data validation</h3>
+        <p class="note">Validation workflows built on open-source LLMs for federation-wide data. Manual validation time down 85%.</p>
+        <p class="stack">Python · GPT4All · machine learning</p>
+      </li>
+      <li class="project">
+        <div class="project-top">
+          <span class="logo logo--sm"><img src="/img/logos/sarc.png" alt="" loading="lazy" width="200" height="200"></span>
+
+          <p class="meta">Syrian Arab Red Crescent · 2022</p>
+        </div>
+        <h3>Mobile beneficiary registration system</h3>
+        <p class="note">Mobile-first registration with offline sync and barcode scanning, feeding a complete ETL process.</p>
+        <p class="stack">Dataiku · Python · REST APIs</p>
+      </li>
+      <li class="project">
+        <div class="project-top">
+          <span class="logo logo--sm"><img src="/img/logos/sarc.png" alt="" loading="lazy" width="200" height="200"></span>
+
+          <p class="meta">Syrian Arab Red Crescent · 2021</p>
+        </div>
+        <h3>Automated data warehouse & analytics platform</h3>
+        <p class="note">3.5M+ records collected and visualised with no manual intervention.</p>
+        <p class="stack">Dataiku · Python · PostgreSQL</p>
       </li>
     </ul>
   </section>
@@ -133,6 +215,11 @@
         <span>Hsoub</span>
       </li>
       <li>
+        <span class="logo logo--2"><span class="mono" aria-hidden="true">KT</span></span>
+
+        <span>Kashkol Tech</span>
+      </li>
+      <li>
         <span class="logo logo--2"><img src="/img/logos/alpha-apps.png" alt="" loading="lazy" width="200" height="200"></span>
 
         <span>Alpha Apps</span>
@@ -145,12 +232,7 @@
       <li>
         <span class="logo logo--2"><span class="mono" aria-hidden="true">TA</span></span>
 
-        <span>Tabo Akdar</span>
-      </li>
-      <li>
-        <span class="logo logo--2"><span class="mono" aria-hidden="true">S7</span></span>
-
-        <span>System 7</span>
+        <span>Tabo Akhdr · System 7</span>
       </li>
     </ul>
   </section>
@@ -166,7 +248,6 @@
           <h3>Spike</h3>
           <p class="note">Founded</p>
         </div>
-        <a class="doc" href="/assets/pdf/spike-pitch-deck.pdf">Pitch deck <span aria-hidden="true">↗</span><span class="sr"> (PDF)</span></a>
       </li>
       <li class="venture">
         <span class="years">2019</span>
@@ -194,7 +275,6 @@
           <h3>Bit Code</h3>
           <p class="note">Founded</p>
         </div>
-        <a class="doc" href="/assets/pdf/bitcode-pitch-deck-v2-2016.pdf">Pitch deck <span aria-hidden="true">↗</span><span class="sr"> (PDF)</span></a>
       </li>
       <li class="venture">
         <span class="years">2015</span>
@@ -229,52 +309,36 @@
 
         <div class="venture-body">
           <h3>Nateqa</h3>
-          <p class="note">Founded · a weekly contest judged by voice</p>
+          <p class="note">A weekly contest judged by voice</p>
         </div>
       </li>
     </ol>
   </section>
 
-  <section class="wrap" id="route" aria-labelledby="route-h">
-    <h2 class="label" id="route-h">The route</h2>
-    <ol class="route">
-      <li class="stop">
-        <span class="dot" aria-hidden="true"></span>
-        <p class="city">Damascus</p>
-        <p class="years">2013 – 2018</p>
-        <p class="note">Nateqa, Startup Weekend, Tech Live, Bit Code, ICT Incubator, WRO</p>
+  <section class="wrap" id="awards" aria-labelledby="awards-h">
+    <h2 class="label" id="awards-h">Awards</h2>
+    <ul class="awards">
+      <li>
+        <span class="years">2016</span>
+        <span><b>1st place, Jusoor entrepreneurship competition</b><span class="note"> · With Bit Code</span></span>
       </li>
-      <li class="stop">
-        <span class="dot" aria-hidden="true"></span>
-        <p class="city">Damascus</p>
-        <p class="years">2018 – 2023</p>
-        <p class="note">Syrian Arab Red Crescent, Oxfam, freelance</p>
+      <li>
+        <span class="years">2016</span>
+        <span><b>Second runner-up team, MIT Global Entrepreneurship Bootcamp</b><span class="note"> · Class 3, Seoul</span></span>
       </li>
-      <li class="stop">
-        <span class="dot" aria-hidden="true"></span>
-        <p class="city">Geneva</p>
-        <p class="years">2023</p>
-        <p class="note">IFRC</p>
+      <li>
+        <span class="years">2014</span>
+        <span><b>People's Choice award, ArabNet Beirut Ideathon</b></span>
       </li>
-      <li class="stop">
-        <span class="dot" aria-hidden="true"></span>
-        <p class="city">Kyiv</p>
-        <p class="years">2023 – 2025</p>
-        <p class="note">Norwegian Refugee Council</p>
+      <li>
+        <span class="years"></span>
+        <span><b>Second place, WRO Syria</b><span class="note"> · World Robot Olympiad, national round</span></span>
       </li>
-      <li class="stop">
-        <span class="dot" aria-hidden="true"></span>
-        <p class="city">Nairobi</p>
-        <p class="years">2025 – 2026</p>
-        <p class="note">Mercy Corps</p>
+      <li>
+        <span class="years"></span>
+        <span><b>Creative Solution award, FLL Syria</b><span class="note"> · FIRST LEGO League</span></span>
       </li>
-      <li class="stop stop--now">
-        <span class="dot" aria-hidden="true"></span>
-        <p class="city">Yangon <span class="now">now</span></p>
-        <p class="years">2026 – now</p>
-        <p class="note">Norwegian Refugee Council</p>
-      </li>
-    </ol>
+    </ul>
   </section>
 
   <section class="wrap cols">
@@ -285,13 +349,19 @@
 <span><b>MSc in Web Science</b><br>Syrian Virtual University · 2024</span></li>
         <li><span class="logo logo--xs"><img src="/img/logos/aiu.png" alt="" loading="lazy" width="200" height="200"></span>
 <span><b>BSc in Management Information Systems</b><br>Arab International University · 2020</span></li>
+        <li><span class="logo logo--xs"><span class="mono" aria-hidden="true">DU</span></span>
+<span><b>Diploma in Computer Engineering</b><br>Technical Computer College, Damascus University · 2017</span></li>
       </ul>
     </div>
     <div>
       <h2 class="label">Programmes</h2>
       <ul class="mini">
         <li><span class="logo logo--xs"><img src="/img/logos/jusoor.svg" alt="" loading="lazy" width="200" height="200"></span>
-<span><b>Entrepreneurship Bootcamp, Phase 2</b><br>Jusoor</span></li>
+<span><b>Entrepreneurship Bootcamp, Phase 2</b><br>Jusoor · Startup Next</span></li>
+        <li><span class="logo logo--xs"><img src="/img/logos/jusoor.svg" alt="" loading="lazy" width="200" height="200"></span>
+<span><b>Entrepreneurship Bootcamp</b><br>Jusoor · Oasis500</span></li>
+        <li><span class="logo logo--xs"><span class="mono" aria-hidden="true">CR</span></span>
+<span><b>Crossroads Emerging Leaders Program</b><br>2020</span></li>
         <li><span class="logo logo--xs"><img src="/img/logos/aub.png" alt="" loading="lazy" width="200" height="200"></span>
 <span><b>AI for Accessibility Hackathon</b><br>American University of Beirut</span></li>
         <li><span class="logo logo--xs"><img src="/img/logos/mit.png" alt="" loading="lazy" width="200" height="200"></span>
