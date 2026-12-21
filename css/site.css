@@ -135,10 +135,6 @@ section.wrap { margin-top: 40px; scroll-margin-top: 24px; }
 .venture .years { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .venture h3 { font: 600 20px/1.25 var(--serif); }
 .venture .note { margin-top: 2px; }
-.doc {
-  font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap;
-  padding: 6px 12px; border-radius: 999px; background: var(--accent-soft);
-}
 
 /* Route */
 .atlas { background: var(--accent-soft); border-radius: var(--radius); padding: 16px; }
@@ -182,7 +178,6 @@ section.wrap { margin-top: 40px; scroll-margin-top: 24px; }
   .venture .years { grid-column: 2; grid-row: 1; }
   .venture .logo { grid-row: 1 / span 2; }
   .venture-body { grid-column: 2; }
-  .doc { grid-column: 2; justify-self: start; margin-top: 6px; }
   .cols { grid-template-columns: 1fr; gap: 24px; }
   .awards li { grid-template-columns: 1fr; gap: 2px; }
 }

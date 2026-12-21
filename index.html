@@ -103,9 +103,6 @@ layout: default
           <h3>{{ v.name }}</h3>
           <p class="note">{{ v.note }}</p>
         </div>
-        {%- if v.doc %}
-        <a class="doc" href="{{ '/assets/pdf/' | append: v.doc | relative_url }}">{{ v.doc_label | default: "Document" }} <span aria-hidden="true">↗</span><span class="sr"> (PDF)</span></a>
-        {%- endif %}
       </li>
       {%- endfor %}
     </ol>

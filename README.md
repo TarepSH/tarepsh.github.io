@@ -11,6 +11,5 @@ A one-page site, built with Jekyll and deployed to GitHub Pages by
 - **Logos:** `img/logos/`, square transparent PNG or SVG. An entry with no
   logo shows the letters in `mono` instead.
 - **Design:** `_layouts/default.html` and `css/site.css`. No frameworks.
-- **Documents:** `assets/pdf/`, linked from ventures through `doc:`.
 
 Preview locally: `bundle install && bundle exec jekyll serve`.
