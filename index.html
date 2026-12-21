@@ -21,15 +21,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,500&amp;family=Inter:wght@400..600&amp;display=swap">
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
-<header class="wrap top">
+<header class="wrap top" id="top">
   <a class="name" href="/">Tarek Sheikh AL-Shbab</a>
   <nav aria-label="Sections">
-    <a href="#impact">Work</a>
+    <a href="#impact">Impact</a>
     <a href="#route">Route</a>
+    <a href="#projects">Projects</a>
     <a href="#organisations">Organisations</a>
     <a href="#founded">Ventures</a>
   </nav>
@@ -37,48 +38,38 @@
 
 <main>
   <section class="wrap hero">
-    <p class="eyebrow">Senior data engineer · NRC Myanmar · Remote</p>
-    <h1>I build the systems humanitarian organisations <em>run on</em>.</h1>
-    <p class="lede">I started out building robots and organising competitions in Damascus. Today I connect the systems that register families, track payments and help teams decide where assistance is needed.</p>
-    <p class="links">
-      <a class="btn" href="https://www.linkedin.com/in/tchikhalshabab/">LinkedIn</a>
-      <a class="btn btn--ghost" href="https://github.com/TarepSH">GitHub</a>
-    </p>
+    <div>
+      <p class="eyebrow"><strong>Senior data engineer</strong> <span>NRC Myanmar · Remote</span></p>
+      <h1>I build the systems humanitarian organisations <em>run on.</em></h1>
+      <p class="lede">I started out building robots and organising competitions in Damascus. Today I connect the systems that register families, track payments and help teams decide where assistance is needed.</p>
+      <p class="links">
+        <a class="btn" href="https://www.linkedin.com/in/tchikhalshabab/">LinkedIn <span aria-hidden="true">&nearr;</span></a>
+        <a class="btn btn--ghost" href="https://github.com/TarepSH">GitHub <span aria-hidden="true">&nearr;</span></a>
+      </p>
+    </div>
+    <figure class="atlas">
+      <img src="/img/route.svg" alt="Programme locations from Damascus to Yangon" width="570" height="318">
+      <figcaption><span>Offices</span><span class="remote">Remote assignments</span></figcaption>
+    </figure>
   </section>
 
   <section class="wrap" id="impact" aria-labelledby="impact-h">
     <h2 class="label" id="impact-h">Behind the numbers</h2>
     <ul class="stats">
       <li class="stat">
-        <div class="stat-top">
-          <p class="figure">3M</p>
-          <span class="logo logo--sm"><img src="/img/logos/sarc.png" alt="" loading="lazy" width="200" height="200"></span>
-
-        </div>
+        <p class="figure">3M</p>
         <p class="stat-label">people registered in 72 hours</p>
       </li>
       <li class="stat">
-        <div class="stat-top">
-          <p class="figure">$56.6M</p>
-          <span class="logo logo--sm"><img src="/img/logos/nrc.png" alt="" loading="lazy" width="200" height="200"></span>
-
-        </div>
+        <p class="figure">$56.6M</p>
         <p class="stat-label">in cash delivered</p>
       </li>
       <li class="stat">
-        <div class="stat-top">
-          <p class="figure">1.5M</p>
-          <span class="logo logo--sm"><img src="/img/logos/mercy-corps.png" alt="" loading="lazy" width="200" height="200"></span>
-
-        </div>
+        <p class="figure">1.5M</p>
         <p class="stat-label">people reached in Sudan</p>
       </li>
       <li class="stat">
-        <div class="stat-top">
-          <p class="figure">191</p>
-          <span class="logo logo--sm"><img src="/img/logos/ifrc.png" alt="" loading="lazy" width="200" height="200"></span>
-
-        </div>
+        <p class="figure">191</p>
         <p class="stat-label">national societies</p>
       </li>
     </ul>
@@ -86,31 +77,36 @@
       <article>
         <small>Syria · February 2023</small>
         <h3>When 72 hours matter</h3>
+        <span class="logo logo--sm"><img src="/img/logos/sarc.png" alt="" loading="lazy" width="200" height="200"></span>
+
         <p class="note">After the Syria–Türkiye earthquake, I built the Syrian Arab Red Crescent’s emergency registration system. In three days, teams registered a million households, representing three million people.</p>
       </article>
       <article>
         <small>Ukraine · 2023–2025</small>
         <h3>Connecting registration to payment</h3>
+        <span class="logo logo--sm"><img src="/img/logos/nrc.png" alt="" loading="lazy" width="200" height="200"></span>
+
         <p class="note">I designed a common structure for records from Kobo, espoCRM, RedRose and CORE. That removed manual reconciliation across systems handling more than two million registration requests. The programme delivered $56.6 million to 206,000 people.</p>
       </article>
       <article>
         <small>Sudan · 2025–2026</small>
         <h3>One platform for 12+ partners</h3>
+        <span class="logo logo--sm"><img src="/img/logos/mercy-corps.png" alt="" loading="lazy" width="200" height="200"></span>
+
         <p class="note">Some partners used CommCare, others used Kobo, and some sent files by hand. I built Python and SQL pipelines to check and deduplicate those records in Azure for a programme reaching 1.5 million people.</p>
       </article>
       <article>
         <small>IFRC · 2023</small>
         <h3>What counts as the same metric?</h3>
+        <span class="logo logo--sm"><img src="/img/logos/ifrc.png" alt="" loading="lazy" width="200" height="200"></span>
+
         <p class="note">I documented eight core metrics across more than ten sources and built a forecasting framework for the federation. A separate project using open-source language models cut manual validation time by 85%.</p>
       </article>
     </div>
   </section>
 
   <section class="wrap" id="route" aria-labelledby="route-h">
-    <h2 class="label" id="route-h">The route · offices &amp; remote assignments</h2>
-    <div class="atlas">
-      <img src="/img/route.svg" alt="" width="570" height="318">
-    </div>
+    <h2 class="label" id="route-h">The route</h2>
     <ol class="cities">
       <li>
         <div><h3>Damascus</h3><small>2013–2023</small></div>
@@ -124,11 +120,11 @@
         <div><h3>Kyiv</h3><small>2023–2025</small></div>
         <p class="note">I connected registration and payment systems for the Norwegian Refugee Council’s cash programme in Ukraine.</p>
       </li>
-      <li>
+      <li class="remote">
         <div><h3>Nairobi</h3><small>2025–2026 · Remote</small></div>
         <p class="note">I worked remotely with Mercy Corps on a shared data platform for the Cash Consortium of Sudan.</p>
       </li>
-      <li>
+      <li class="remote">
         <div><h3>Yangon</h3><small>2026–now · Remote</small></div>
         <p class="note">I support the Norwegian Refugee Council’s Myanmar programme remotely, bringing data from more than 30 partner sources into shared reports.</p>
       </li>
@@ -142,7 +138,8 @@
         <div class="project-top">
           <span class="logo logo--sm"><img src="/img/logos/ifrc.png" alt="" loading="lazy" width="200" height="200"></span>
 
-          <p class="meta">IFRC · 2023</p>
+          <p>IFRC</p>
+          <time>2023</time>
         </div>
         <h3>AI-powered data validation</h3>
         <p class="note">Validation workflows built on open-source LLMs for federation-wide data. Manual validation time down 85%.</p>
@@ -152,7 +149,8 @@
         <div class="project-top">
           <span class="logo logo--sm"><img src="/img/logos/sarc.png" alt="" loading="lazy" width="200" height="200"></span>
 
-          <p class="meta">Syrian Arab Red Crescent · 2022</p>
+          <p>Syrian Arab Red Crescent</p>
+          <time>2022</time>
         </div>
         <h3>Mobile beneficiary registration system</h3>
         <p class="note">Mobile-first registration with offline sync and barcode scanning, feeding a complete ETL process.</p>
@@ -162,7 +160,8 @@
         <div class="project-top">
           <span class="logo logo--sm"><img src="/img/logos/sarc.png" alt="" loading="lazy" width="200" height="200"></span>
 
-          <p class="meta">Syrian Arab Red Crescent · 2021</p>
+          <p>Syrian Arab Red Crescent</p>
+          <time>2021</time>
         </div>
         <h3>Automated data warehouse & analytics platform</h3>
         <p class="note">3.5M+ records collected and visualised with no manual intervention.</p>
@@ -319,31 +318,31 @@
     <h2 class="label" id="awards-h">Awards</h2>
     <ul class="awards">
       <li>
-        <span class="years">2016</span>
         <span><b>1st place, Jusoor entrepreneurship competition</b><span class="note"> · With Bit Code</span></span>
-      </li>
-      <li>
         <span class="years">2016</span>
+      </li>
+      <li>
         <span><b>Second runner-up team, MIT Global Entrepreneurship Bootcamp</b><span class="note"> · Class 3, Seoul</span></span>
+        <span class="years">2016</span>
       </li>
       <li>
-        <span class="years">2014</span>
         <span><b>People's Choice award, ArabNet Beirut Ideathon</b></span>
+        <span class="years">2014</span>
       </li>
       <li>
-        <span class="years"></span>
         <span><b>Second place, WRO Syria</b><span class="note"> · World Robot Olympiad, national round</span></span>
+        
       </li>
       <li>
-        <span class="years"></span>
         <span><b>Creative Solution award, FLL Syria</b><span class="note"> · FIRST LEGO League</span></span>
+        
       </li>
     </ul>
   </section>
 
   <section class="wrap cols">
     <div>
-      <h2 class="label">Studied</h2>
+      <h2 class="label">Education</h2>
       <ul class="mini">
         <li><span class="logo logo--xs"><img src="/img/logos/svu.png" alt="" loading="lazy" width="200" height="200"></span>
 <span><b>MSc in Web Science</b><br>Syrian Virtual University · 2024</span></li>
@@ -374,9 +373,10 @@
 <footer class="wrap foot">
   <span>© 2026 Tarek Sheikh AL-Shbab</span>
   <span>
-    <a href="https://www.linkedin.com/in/tchikhalshabab/">LinkedIn</a> ·
+    <a href="https://www.linkedin.com/in/tchikhalshabab/">LinkedIn</a>
     <a href="https://github.com/TarepSH">GitHub</a>
   </span>
+  <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
 </footer>
 
 <script>
